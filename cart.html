@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../src/mysheet.css">
+    <title>Spaw Day | Cart</title>
+
+    <style>
+
+        body {
+            background-color: rgb(251, 244, 236);
+        }
+
+        .header {
+            background-color: rgb(93, 54, 9);
+            padding: 15px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: cursive;
+            color: rgb(241, 223, 203);
+        }
+
+        hr {
+            border: 1px solid rgb(93, 54, 9);
+        }
+
+        .nav_menu {
+            overflow: hidden;
+            background-color: rgb(189, 178, 166);
+        }
+
+        .nav_menu a {
+            float: left;
+            font-family: Arial, Helvetica, sans-serif;
+            display: block;
+            color: rgb(175, 149, 121);
+            font-weight: bold;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+
+        .nav_menu a:hover {
+            background-color: rgb(251, 244, 236);
+            color: rgb(175, 149, 121);
+        }
+
+        p {
+            color: rgb(93, 54, 9);
+        }
+
+        /* Cart Page */
+
+        .cart-page {
+            padding: 40px 7%;
+            color: rgb(93, 54, 9);
+        }
+
+        .cart-page h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: rgb(93, 54, 9);
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .cart-items,
+        .cart-summary {
+            background-color: rgb(241, 223, 203);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(93, 54, 9, 0.15);
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 0;
+            border-bottom: 1px solid rgb(189, 178, 166);
+        }
+
+        .cart-item img {
+            width: 110px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid rgb(189, 178, 166);
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-details h3 {
+            margin: 0 0 8px;
+            color: rgb(93, 54, 9);
+        }
+
+        .item-details p {
+            font-size: 14px;
+            color: rgb(93, 54, 9);
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .quantity-controls button {
+            background-color: rgb(93, 54, 9);
+            color: rgb(241, 223, 203);
+            border: 1px solid #D2B48C;
+            padding: 5px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .remove-btn,
+        .clear-btn {
+            background-color: rgb(189, 178, 166);
+            color: rgb(93, 54, 9);
+            border: 1px solid #D2B48C;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-summary h3 {
+            margin-top: 0;
+            text-align: center;
+            color: rgb(93, 54, 9);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 18px 0;
+            color: rgb(93, 54, 9);
+        }
+
+        .total-row {
+            font-size: 19px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background-color: #3E2723;
+            color: rgb(241, 223, 203);
+            border: 1px solid #D2B48C;
+            padding: 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .clear-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px 10px;
+            color: rgb(175, 149, 121);
+        }
+
+        button:hover {
+            background-color: rgb(93, 54, 9);
+            color: rgb(241, 223, 203);
+        }
+
+        @media (max-width: 700px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                flex-wrap: wrap;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Spaw Day</h1>
+    </div>
+
+    <div class="nav_menu">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a class="active" href="cart.html">Cart</a>
+        <a href="about.html">About</a>
+    </div>
+
+    <hr>
+
+    <main class="cart-page">
+
+        <h2>Your Shopping Cart</h2>
+
+        <div class="cart-layout">
+
+            <section class="cart-items">
+
+                <div id="cart-items">
+                    <p class="empty-cart">Your cart is empty.</p>
+                </div>
+
+            </section>
+
+            <aside class="cart-summary">
+
+                <h3>Order Summary</h3>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">0 SAR</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Discount</span>
+                    <span id="discount">0 SAR</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="shipping">0 SAR</span>
+                </div>
+
+                <hr>
+
+                <div class="summary-row total-row">
+                    <strong>Total</strong>
+                    <strong id="total">0 SAR</strong>
+                </div>
+
+                <button class="checkout-btn" type="button" onclick="checkout()">
+                    Checkout
+                </button>
+
+                <button class="clear-btn" type="button" onclick="clearCart()">
+                    Clear Cart
+                </button>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script src="cart.js"></script>
+
+</body>
+</html>
